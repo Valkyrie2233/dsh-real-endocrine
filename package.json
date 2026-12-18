@@ -1,0 +1,39 @@
+{
+  "name": "dsh-real-endocrine",
+  "version": "0.9.3",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "按现实生理建模的内分泌系统：28 条激素的昼夜节律与月经周期曲线、16 药 17 食 11 成瘾物按各自半衰期代谢、24 种疾病由作息/压力/天气条件推导、三餐自动记录与今日摄入卡、中英韩三语面板、默认关闭的说话方式提示词注入",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "diseases.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "test"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Real endocrine",
+    "description": "28 hormones modelled on real physiology, each expanding to its realistic high and low effects. Three intake categories share one half-life decay layer: 16 drugs, 17 foods, and 11 addictive substances with withdrawal after seven consecutive days of use; grapefruit doubles the half-life of CYP3A4 substrates for 24 hours. The menstrual cycle follows the real date with click-to-jump phases. Prompt injection is off by default; when on, each step sends speaking-style commands derived from the current hormones and cycle (instructions, not data dumps), toggleable live from the panel without touching rules. Twenty-four diseases (14 physical, 10 mental) derive from sleep, stress and weather conditions: medication relieves them and they ease off when the conditions clear. The conditions card uses a draggable stress slider, meals auto-mark as eaten on time, and the daily intake card lists everything consumed each day. The panel switches between Chinese, English and Korean.",
+    "detail": "docs/DETAIL.md"
+  }
+}

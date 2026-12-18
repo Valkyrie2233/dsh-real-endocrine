@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-real-endocrine
+      name: dsh-real-endocrine
+      config: {}
