@@ -2,6 +2,8 @@
 
 현실 생리학을 바탕으로 내분비계를 모델링하는 DeepSeek Harness 플러그인. 호르몬·주기·약물·음식·중독물질·질병·현실 조건을 서로 다른 층으로 나누고, 층 사이는 실제 의학 관계로 영향을 주고받습니다. 오른쪽 패널은 한·영·중 3개 언어(기본 한국어), 기본으로 꺼진 「말투」 프롬프트 주입이 함께 들어 있습니다.
 
+![실내분비 패널 (한국어)](docs/screenshots/panel-ko.jpg)
+
 ## 특징
 
 **호르몬 엔진 (28종)**
@@ -72,6 +74,8 @@ MIT © 2026 Valkyrie
 # dsh-real-endocrine
 
 **English:** A DeepSeek Harness plugin that models the human endocrine system on realistic physiology — 28 hormones with circadian rhythms and menstrual-cycle curves, 44 ingestible substances (16 drugs / 17 foods / 11 addictives) metabolized by their own half-lives, 24 diseases derived from sleep, stress and weather conditions instead of random rolls, automatic meal logging, a tri-language panel (Korean default, English, Chinese), and an optional style-hint prompt injection that is off by default.
+
+![Real Endocrine panel (English)](docs/screenshots/panel-en.jpg)
 
 Layers — hormones, cycle, drugs, foods, addictives, diseases, real-world conditions — influence each other the way real medicine says they do.
 
@@ -145,6 +149,8 @@ MIT © 2026 Valkyrie
 # dsh-real-endocrine
 
 按现实生理建模的内分泌系统 DSH 插件：激素、周期、药物、食物、成瘾物、疾病、现实条件分层建模，层与层按真实医学互相影响，右侧面板韩/英/中三语（默认韩语），附带默认关闭的「说话方式」提示词注入。
+
+![真实内分泌面板（中文）](docs/screenshots/panel-zh.jpg)
 
 ## 特性
 
