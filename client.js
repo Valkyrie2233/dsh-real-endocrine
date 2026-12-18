@@ -912,7 +912,7 @@ window.__ModuleLoader__.load({
       var cyc = data && data.cycle
       var settings = (data && data.settings) || {}
 
-      var lang = settings.lang === 'en' || settings.lang === 'ko' ? settings.lang : 'zh'
+      var lang = settings.lang === 'zh' || settings.lang === 'en' ? settings.lang : 'ko'
       var T = I18N[lang] || I18N.zh
       function t(k, vars) {
         var s = T[k] != null ? T[k] : (I18N.zh[k] != null ? I18N.zh[k] : k)
@@ -1106,9 +1106,9 @@ window.__ModuleLoader__.load({
               compact: true,
               value: lang,
               options: [
-                { value: 'zh', label: '中文' },
-                { value: 'en', label: 'English' },
                 { value: 'ko', label: '한국어' },
+                { value: 'en', label: 'English' },
+                { value: 'zh', label: '中文' },
               ],
               onChange: function (v) { act({ action: 'settings', lang: v }) },
             }),

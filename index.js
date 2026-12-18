@@ -1484,7 +1484,7 @@ const STR = {
 }
 
 function pickLang(lang) {
-  return lang === 'en' || lang === 'ko' ? lang : 'zh'
+  return lang === 'zh' || lang === 'en' ? lang : 'ko'
 }
 function hname(id, zh, lang) {
   const m = HORMONE_NAME[lang]
@@ -1624,10 +1624,10 @@ export function apply(ctx, config = {}) {
   const settingsPath = config.settingsPath || SETTINGS_PATH
   const persisted = readSettings(settingsPath)
   const engine = createEngine(persisted)
-  const LANGS = ['zh', 'en', 'ko']
+  const LANGS = ['ko', 'en', 'zh']
   const flags = {
     injectPrompt: persisted.injectPrompt === true,
-    lang: LANGS.includes(persisted.lang) ? persisted.lang : 'zh',
+    lang: LANGS.includes(persisted.lang) ? persisted.lang : 'ko',
   }
 
   const save = () => writeSettings({

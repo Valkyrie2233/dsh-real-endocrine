@@ -368,16 +368,16 @@ eq(clamp(120, 0, 100), 100, 'clamp high')
 eq(clamp(-5, 0, 100), 0, 'clamp low')
 
 const flat = [{ name: 'X', value: 50 }]
-eq(renderStatus(flat, null, true), '【内分泌状态】\n各项激素大体平稳。', 'steady status text')
-const highText = renderStatus([{ name: '皮质醇', value: 80 }], null, true)
+eq(renderStatus(flat, null, true, [], 'zh'), '【内分泌状态】\n各项激素大体平稳。', 'steady status text')
+const highText = renderStatus([{ name: '皮质醇', value: 80 }], null, true, [], 'zh')
 ok(highText.includes('皮质醇 偏高'), 'status reports high level')
 ok(!highText.includes('80'), 'redacted status hides numbers')
-const plain = renderStatus([{ name: '皮质醇', value: 80 }], null, false)
+const plain = renderStatus([{ name: '皮质醇', value: 80 }], null, false, [], 'zh')
 ok(plain.includes('80'), 'unredacted status shows numbers')
-const cycText = renderStatus(flat, { active: true, phaseLabel: '排卵期', day: 14, length: 28, daysToNextPeriod: 14, daysToOvulation: 0 }, true)
+const cycText = renderStatus(flat, { active: true, phaseLabel: '排卵期', day: 14, length: 28, daysToNextPeriod: 14, daysToOvulation: 0 }, true, [], 'zh')
 ok(cycText.includes('周期：排卵期 第 14/28 天'), 'status includes cycle line')
 ok(cycText.includes('距排卵 0 天'), 'status includes days to ovulation')
-const inactiveText = renderStatus(flat, { active: false }, true)
+const inactiveText = renderStatus(flat, { active: false }, true, [], 'zh')
 ok(!inactiveText.includes('周期：'), 'inactive cycle omits cycle line')
 
 // interpWrap 跨零点
@@ -389,7 +389,7 @@ near(interpWrap([[2, 10], [12, 50], [22, 20]], 1), 12.5, 0.01, 'interpWrap befor
 const dir = mkdtempSync(join(tmpdir(), 'real-endocrine-'))
 const settingsPath = join(dir, 'nested', 'settings.json')
 try {
-  const next = { startDate: isoDaysAgo(3), cycleLength: 30, periodLength: 6, meals: [8, 13, 19] }
+  const next = { startDate: isoDaysAgo(3), cycleLength: 30, periodLength: 6, meals: [8, 13, 19], lang: 'zh' }
   writeSettings(next, settingsPath)
   const back = readSettings(settingsPath)
   eq(back.cycleLength, 30, 'settings roundtrip cycleLength')
@@ -733,9 +733,9 @@ try {
 }
 
 // 状态文本带用药行；面板有吃药卡片
-const drugText = renderStatus([{ name: 'X', value: 50 }], { active: false }, true, [{ name: '布洛芬', remainHours: 1.2 }])
+const drugText = renderStatus([{ name: 'X', value: 50 }], { active: false }, true, [{ name: '布洛芬', remainHours: 1.2 }], 'zh')
 ok(drugText.includes('体内：布洛芬（剩 1.2 小时）'), 'status text lists active substances')
-const ecText = renderStatus([{ name: 'X', value: 50 }], { active: false, ecCancelled: true }, true, [{ name: '紧急避孕药', remainHours: 5 }])
+const ecText = renderStatus([{ name: 'X', value: 50 }], { active: false, ecCancelled: true }, true, [{ name: '紧急避孕药', remainHours: 5 }], 'zh')
 ok(ecText.includes('紧急避孕药：本轮无排卵'), 'status text flags EC cancellation')
 ok(clientSrc.includes("cat === 'drug' ? 'drug'"), 'panel routes drugs to the drug action')
 ok(clientSrc.includes("cat === 'food' ? 'eat'"), 'panel routes food to eat')
@@ -875,25 +875,25 @@ try {
 
 // ---------- 16. 提示词注入文本 ----------
 
-const steady = renderPrompt({ hour: 10, cycle: { active: false }, items: [], drugs: [], withdrawals: [] })
+const steady = renderPrompt({ hour: 10, cycle: { active: false }, items: [], drugs: [], withdrawals: [] }, 'zh')
 ok(steady.includes('【身体状态 · 只改说话方式】'), 'prompt has the header')
 ok(steady.includes('各项平稳'), 'steady state reports all normal')
 ok(steady.includes('不读取本段'), 'prompt carries the boundary line')
 ok(steady.includes('状态平稳，按你平时的风格说话'), 'steady state falls back to a neutral line')
-const cycPrompt = renderPrompt({ hour: 20, cycle: { active: true, day: 20, length: 28, phase: 'luteal', phaseLabel: '黄体期', anovulatory: false, ecActive: false }, items: [], drugs: [], withdrawals: [] })
+const cycPrompt = renderPrompt({ hour: 20, cycle: { active: true, day: 20, length: 28, phase: 'luteal', phaseLabel: '黄体期', anovulatory: false, ecActive: false }, items: [], drugs: [], withdrawals: [] }, 'zh')
 ok(cycPrompt.includes('月经周期第 20/28 天（黄体期）'), 'prompt reports the cycle day and phase')
 ok(cycPrompt.includes('黄体期：容易烦躁'), 'luteal phase gives its style command')
-const abnPrompt = renderPrompt({ hour: 9, cycle: { active: false }, items: [{ id: 'cortisol', name: '皮质醇', value: 85 }, { id: 'melatonin', name: '褪黑素', value: 12 }], drugs: [], withdrawals: [] })
+const abnPrompt = renderPrompt({ hour: 9, cycle: { active: false }, items: [{ id: 'cortisol', name: '皮质醇', value: 85 }, { id: 'melatonin', name: '褪黑素', value: 12 }], drugs: [], withdrawals: [] }, 'zh')
 ok(abnPrompt.includes('档位：褪黑素偏低、皮质醇偏高'), 'prompt lists out-of-range hormones')
 ok(abnPrompt.includes('皮质醇偏高：应激模式'), 'prompt carries the cortisol style command')
 ok(abnPrompt.includes('褪黑素偏低（清醒时段）'), 'style command follows the actual direction')
 ok(!abnPrompt.includes('褪黑素偏高（犯困）'), 'no opposite-direction command for melatonin')
-const pillPrompt = renderPrompt({ hour: 12, cycle: { active: true, day: 6, length: 28, phase: 'follicular', phaseLabel: '卵泡期', anovulatory: true, ecActive: false }, items: [], drugs: [], withdrawals: [] })
+const pillPrompt = renderPrompt({ hour: 12, cycle: { active: true, day: 6, length: 28, phase: 'follicular', phaseLabel: '卵泡期', anovulatory: true, ecActive: false }, items: [], drugs: [], withdrawals: [] }, 'zh')
 ok(pillPrompt.includes('避孕药生效中'), 'prompt notes the pill')
-const wdPrompt = renderPrompt({ hour: 15, cycle: { active: false }, items: [], drugs: [{ name: '咖啡' }], withdrawals: [{ name: '酒精' }] })
+const wdPrompt = renderPrompt({ hour: 15, cycle: { active: false }, items: [], drugs: [{ name: '咖啡' }], withdrawals: [{ name: '酒精' }] }, 'zh')
 ok(wdPrompt.includes('体内：咖啡'), 'prompt lists what is in the body')
 ok(wdPrompt.includes('戒断中（酒精）'), 'prompt carries withdrawal')
-const nightPrompt = renderPrompt({ hour: 23.5, cycle: { active: false }, items: [], drugs: [], withdrawals: [] })
+const nightPrompt = renderPrompt({ hour: 23.5, cycle: { active: false }, items: [], drugs: [], withdrawals: [] }, 'zh')
 ok(nightPrompt.includes('深夜时段'), 'late night gets its own line')
 ok(nightPrompt.includes('23:30'), 'clock rendered as HH:MM')
 eq(Object.keys(STYLE_HINTS).length, 8, 'eight hormones carry style commands')
@@ -902,6 +902,9 @@ for (const [id, pair] of Object.entries(STYLE_HINTS)) {
   ok(typeof pair.low === 'string' && pair.low.length >= 10, `${id} low command`)
 }
 eq(Object.keys(PHASE_HINTS).length, 4, 'all four cycle phases carry style commands')
+const defaultPrompt = renderPrompt({ hour: 10, cycle: { active: false }, items: [], drugs: [], withdrawals: [] })
+ok(defaultPrompt.includes('말투만') || defaultPrompt.includes('아래 방식'), 'Korean is the default language')
+ok(!defaultPrompt.includes('【身体状态'), 'default prompt is not Chinese')
 const koPrompt = renderPrompt({ hour: 20, cycle: { active: true, day: 20, length: 28, phase: 'luteal', phaseLabel: '黄体期', anovulatory: false, ecActive: false }, items: [], drugs: [], withdrawals: [] }, 'ko')
 ok(koPrompt.includes('말투만'), 'Korean prompt switches to Korean')
 ok(koPrompt.includes('황체기'), 'Korean prompt uses Korean phase name')
