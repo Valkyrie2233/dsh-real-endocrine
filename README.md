@@ -28,7 +28,7 @@
 - 현실 조건 카드, 질병 카드(발병/중단/조건 설명), 밀고당기기 카드
 - 삼시세끼는 시각이 되면 자동으로 ‘먹었다’ 기록, 안 먹었다고 말하면 건너뛰기로 바꾸고(공복 호르몬 효과 동반)
 - 오늘 섭취 카드: 먹은 것을 하루 단위로 나열, 최근 7일 보관
-- 한/영/중 원클릭 전환, 언어 변경 즉시 반영
+- 한/영/중 원클릭 전환, 기본은 한국어, 바꾸면 즉시 반영
 
 **프롬프트 주입 (기본 꺼짐, 패널에서 한 번에 켬)**
 - 매 단계 현재 실제 상태로 한 문단 생성: 시각, 주기, 호르몬 단계, 현실 조건, 삼시세끼, 체내 물질
@@ -101,7 +101,7 @@ Layers — hormones, cycle, drugs, foods, addictives, diseases, real-world condi
 - Conditions card, disease card (trigger / cure / condition notes), push-and-pull card
 - Meals auto-mark as eaten at their hours; say you skipped and it flips to skipped (with fasting hormone effects)
 - Today's intake card lists everything consumed per day, kept for the last seven days
-- One-click Korean / English / Chinese, applied live
+- One-click Korean / English / Chinese, Korean by default, applied live
 
 **Prompt injection (off by default, one click in the panel)**
 - Each step assembles one paragraph from the live state: clock, cycle, hormone levels, conditions, meals, substances in the body
